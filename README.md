@@ -16,7 +16,7 @@
 | M3 | Find the critical data exposure on the client server |
 | M4 | Write a full professional penetration testing report |
 
-Full written report: [`05_Final_Report/Mediroza_Pentest_Report_W4.docx`](05_Final_Report/Mediroza_Pentest_Report_W4.docx)
+Full written report: [`WK4/05_Final_Report/Mediroza_Pentest_Report_W4.pdf`](WK4/05_Final_Report/Mediroza_Pentest_Report_W4.pdf)
 
 **Lab setup:** Kali Linux running as a virtual machine in Oracle VirtualBox on a Windows PC. Target: the Mediroza Patient Portal (medirozahospital.com).
 
@@ -33,21 +33,21 @@ Full written report: [`05_Final_Report/Mediroza_Pentest_Report_W4.docx`](05_Fina
 - **What I found:** Three restricted paths — `/patient/`, `/staff/` and `/old/` — plus a sitemap at `/sitemap.xml`. Listing a path here doesn't hide it; it only told me where to look next.
 - **Evidence:**
 
-![curl of robots.txt showing Disallow /patient/, /staff/, /old/](01_Reconnaissance/Curl.png)
+![curl of robots.txt showing Disallow /patient/, /staff/, /old/](WK4/01_Reconnaissance/curl_robots.png)
 
 ### 2. Locating the Patient Portal
 
 - **What I found:** The `/patient/` path led to a login page at `/patient/login.php`, asking for a username and password to view lab reports and results.
 - **Evidence:**
 
-![Mediroza Patient Portal login page](01_Reconnaissance/Patient_Portal.png.png)
+![Mediroza Patient Portal login page](WK4/01_Reconnaissance/patient_portal_login.png)
 
 ### 3. Testing the login form
 
 - **What I found:** A plausible test login was rejected with "Incorrect password," confirming the form was actively validating credentials.
 - **Evidence:**
 
-![Incorrect password rejection](02_Vulnerability_Findings/incorrect_password.png)
+![Incorrect password rejection](WK4/02_Vulnerability_Findings/incorrect_password.png)
 
 ### 4. SQL injection authentication bypass
 
@@ -55,9 +55,9 @@ Full written report: [`05_Final_Report/Mediroza_Pentest_Report_W4.docx`](05_Fina
 - **What I found:** Submitting an SQL injection payload in the login fields bypassed authentication entirely, without a valid username or password — meaning the query is built by concatenating raw user input.
 - **Evidence** (patient details in the background redacted):
 
-![Patient Portal unlocked via SQL injection](02_Vulnerability_Findings/Unlocked_patient_portal_using_sql_injection_REDACTED.png)
+![Patient Portal unlocked via SQL injection](WK4/02_Vulnerability_Findings/sqli_bypass_redacted.png)
 
-**Deliverable retrieved:** `patient_report_1.pdf`, `patient_report_2.pdf`, `patient_report_3.pdf`
+**Deliverable retrieved:** `patient_report_1.pdf`, `patient_report_2.pdf`, `patient_report_3.pdf` (see [`WK4/04_PDF_Analysis/`](WK4/04_PDF_Analysis))
 
 ---
 
@@ -70,9 +70,9 @@ Full written report: [`05_Final_Report/Mediroza_Pentest_Report_W4.docx`](05_Fina
 - **What I found:** `report1.pdf` and `report2.pdf` opened freely with no password. `report3.pdf` was encrypted, authored by **j.malik**, with a comment reading: *"DB backup moved to /old before site migration, do not delete."*
 - **Evidence:**
 
-![ExifTool metadata – report 1 (S. Dlamini)](04_PDF_Analysis/metadatareport1.png)
-![ExifTool metadata – report 2 (P. Reddy)](04_PDF_Analysis/metadatareport2.png)
-![ExifTool metadata – report 3 (E. Thompson)](04_PDF_Analysis/metadatareport3.png)
+![ExifTool metadata – report 1 (S. Dlamini)](WK4/04_PDF_Analysis/metadata_report1.png)
+![ExifTool metadata – report 2 (P. Reddy)](WK4/04_PDF_Analysis/metadata_report2.png)
+![ExifTool metadata – report 3 (E. Thompson)](WK4/04_PDF_Analysis/metadata_report3.png)
 
 ### 2. Cracking report3.pdf's password
 
@@ -81,7 +81,7 @@ Full written report: [`05_Final_Report/Mediroza_Pentest_Report_W4.docx`](05_Fina
 - **What I found:** The password was recovered within seconds, confirming it was short and present in a common wordlist rather than resistant to dictionary attack.
 - **Evidence** (recovered password redacted):
 
-![pdfcrack recovering report3.pdf's password](04_PDF_Analysis/pdf3_cracked_password_REDACTED.png)
+![pdfcrack recovering report3.pdf's password](WK4/04_PDF_Analysis/pdfcrack_redacted.png)
 
 ---
 
@@ -92,7 +92,8 @@ The comment on `report3.pdf` — referencing a backup "moved to `/old`" — poin
 - **Hospital staff salaries** — full name, job title, department, monthly salary and date joined for all 30 staff members.
 - **Hospital shareholder details** — shareholder name, shareholding %, shares held and share class for all 10 shareholders.
 
-A full breakdown, risk rating and evidence for this finding is in the [final report](05_Final_Report/Mediroza_Pentest_Report_W4.docx). Raw data is kept in `03_Evidence/` and is not reproduced in full here.
+Raw backup data: [`WK4/03_Evidence/Mediroza_critical_data.txt`](WK4/03_Evidence/Mediroza_critical_data.txt)
+Full breakdown, risk rating and summary: [final report](WK4/05_Final_Report/Mediroza_Pentest_Report_W4.pdf)
 
 ---
 
